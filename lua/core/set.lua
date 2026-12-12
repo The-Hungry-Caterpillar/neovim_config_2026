@@ -16,10 +16,13 @@ vim.g.clipboard = {
   cache_enabled = 0,
 }
 
--- Tabline
+-- UI
 -- vim.opt.showtabline = 0 -- Never show
 -- vim.opt.showtabline = 1 -- Only if multiple buffers
 vim.opt.showtabline = 2 -- Even if just one buffer
+vim.opt.laststatus = 0 -- Remove statusline
+vim.opt.cursorline = false -- Remove cursor line
+
 
 vim.opt.scrolloff = 999
 

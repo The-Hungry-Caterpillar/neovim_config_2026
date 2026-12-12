@@ -12,9 +12,16 @@ return {
     priority = 1000,
     config = function()
       require("dracula").setup({
-        transparent_bg = false
+        transparent_bg = true
       })
     end,
+  },
+
+  { -- Gruvbox
+    "ellisonleao/gruvbox.nvim",
+    priority = 1000,
+    config = true,
+    opts = ...,
   },
 
   { -- Kanagawa
@@ -62,6 +69,13 @@ return {
     config = function(_, opts)
       require("vercel").setup(opts)
     end,
+  },
+
+  { -- Winter is coming
+    "bytebeast/winteriscoming.nvim",
+    lazy = false,
+    priority = 1000,
+    opts = {},
   },
 
 }

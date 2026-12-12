@@ -4,7 +4,7 @@ return {
 
   init = function()
     vim.o.termguicolors = true
-    vim.o.cursorline    = true
+    vim.o.cursorline    = false
     vim.o.number        = true
   end,
 
