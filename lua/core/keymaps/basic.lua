@@ -1,0 +1,8 @@
+local m = require("core.keymaps.helpers")
+m.i("jk", "<Esc>", "Escape insert mode")
+m.n("<leader>ww", "<cmd>wa<CR>", "Save file")
+m.n("<leader>wq", "<cmd>wqa!<CR>", "Save file and quit")
+m.n("<leader>qq", "<cmd>qa!<CR>", "Force quit")
+m.n("L", "<cmd>bnext<CR>", "Next buffer")
+m.n("H", "<cmd>bprevious<CR>", "Previous buffer")
+m.t("<Esc>", "<C-\\><C-n>", "Exit terminal mode")
