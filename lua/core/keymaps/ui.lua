@@ -31,7 +31,14 @@ map("n", "<leader>ud", function()
   vim.diagnostic.enable(not vim.diagnostic.is_enabled())
 end, { desc = "Toggle diagnostics" })
 
+
 -- Toggle LSP semantic highlighting
+-- Disable semantic highlighting by default
+vim.api.nvim_create_autocmd("LspAttach", {
+  callback = function(args)
+    vim.lsp.semantic_tokens.enable(false, { bufnr = args.buf })
+  end,
+})
 n("<leader>uh", function()
   local semantic = vim.lsp.semantic_tokens
   local enabled = not semantic.is_enabled({ bufnr = 0 })
