@@ -30,3 +30,17 @@ end, { desc = "Toggle background" })
 map("n", "<leader>ud", function()
   vim.diagnostic.enable(not vim.diagnostic.is_enabled())
 end, { desc = "Toggle diagnostics" })
+
+-- Toggle LSP semantic highlighting
+n("<leader>uh", function()
+  local semantic = vim.lsp.semantic_tokens
+  local enabled = not semantic.is_enabled({ bufnr = 0 })
+
+  semantic.enable(enabled, { bufnr = 0 })
+
+  vim.notify(
+    "Semantic highlighting: " .. (enabled and "ON" or "OFF"),
+    vim.log.levels.INFO,
+    { title = "UI" }
+  )
+end, "Toggle semantic highlighting")

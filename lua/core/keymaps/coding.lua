@@ -22,9 +22,12 @@ map("n", "<leader>cf", function()
   vim.lsp.buf.format({ async = true })
 end, { desc = "Format buffer" })
 
--- Rename symbol
-map("n", "<leader>cr", vim.lsp.buf.rename,
-  { desc = "Rename symbol" })
+-- Remap variables
+m.n("<leader>cr", function()
+  vim.lsp.buf.rename(nil, {
+    name = "r_language_server",
+  })
+end, "Rename symbol")
 
 -- Code actions
 map("n", "<leader>ca", vim.lsp.buf.code_action,
