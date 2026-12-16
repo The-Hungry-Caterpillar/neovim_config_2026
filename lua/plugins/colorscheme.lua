@@ -20,8 +20,12 @@ return {
   { -- Gruvbox
     "ellisonleao/gruvbox.nvim",
     priority = 1000,
-    config = true,
-    opts = ...,
+    opts = {
+      transparent_mode = true
+    },
+    config = function(_, opts)
+      require("gruvbox").setup(opts)
+    end,
   },
 
   { -- Kanagawa
