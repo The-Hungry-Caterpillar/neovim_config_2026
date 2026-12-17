@@ -28,7 +28,7 @@ return {
 
     opts = {
 
-      border = "double",
+      border = "rounded",
 
       window = {
 
@@ -54,26 +54,32 @@ return {
       },
 
       on_open = function(win)
-        -- Get current colorscheme colors
+
+        -- Get colors from the active colorscheme
         local bg = get_theme_bg()
         local fg = vim.api.nvim_get_hl(0, { name = "Comment" }).fg
 
+        -- Create window-specific highlights
+        local ns = vim.api.nvim_create_namespace("ZenBackground")
+
+        -- Opaque background
         if bg then
-          -- Opaque window background
-          vim.api.nvim_set_hl(0, "ZenNormal", {
+          vim.api.nvim_set_hl(ns, "Normal", {
             bg = bg,
           })
-
-          -- Border with matching background
-          vim.api.nvim_set_hl(0, "ZenBorder", {
-            fg = fg or bg,
+          vim.api.nvim_set_hl(ns, "NormalFloat", {
             bg = bg,
           })
-
-          -- Apply highlights to Zen window
-          vim.wo[win].winhighlight =
-          "NormalFloat:ZenNormal,FloatBorder:ZenBorder,EndOfBuffer:ZenNormal"
         end
+
+        -- Border color from current colorscheme
+        vim.api.nvim_set_hl(ns, "ZenBorder", {
+          fg = fg,
+          bg = bg,
+        })
+
+        -- Apply highlights to Zen window
+        vim.api.nvim_win_set_hl_ns(win, ns)
 
         -- Hide diagnostics
         diagnostics_were_enabled = vim.diagnostic.is_enabled()
@@ -82,6 +88,7 @@ return {
         -- Enable paragraph dimming
         vim.cmd("Limelight")
       end,
+
 
 
       -- Restore normal highlighting
