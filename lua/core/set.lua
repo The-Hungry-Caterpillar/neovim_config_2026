@@ -1,7 +1,3 @@
--- Line numbers, relative
-vim.opt.nu = true
-vim.opt.relativenumber = true
-
 -- Enable WSL copy to clipboard
 vim.g.clipboard = {
   name = 'win32yank',
@@ -17,14 +13,16 @@ vim.g.clipboard = {
 }
 
 -- UI
+vim.opt.nu = true
+vim.opt.relativenumber = true
 -- vim.opt.showtabline = 0 -- Never show
 -- vim.opt.showtabline = 1 -- Only if multiple buffers
-vim.opt.showtabline = 2 -- Even if just one buffer
-vim.opt.laststatus = 0 -- Remove statusline
-vim.opt.cursorline = false -- Remove cursor line
-
-
+vim.opt.showtabline = 2
+vim.opt.laststatus = 0
+vim.opt.cursorline = true
 vim.opt.scrolloff = 999
+vim.opt.signcolumn = "yes"
+vim.opt.foldcolumn = "1"
 
 -- Last key pressed
 vim.opt.showcmd = false

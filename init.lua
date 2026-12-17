@@ -9,4 +9,4 @@ require("core.lazy")
 require("core.terminal")
 require("core.highlights_minimal")
 
-vim.cmd.colorscheme("gruvbox")
+vim.cmd.colorscheme("solarized-osaka")

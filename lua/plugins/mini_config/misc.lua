@@ -7,6 +7,8 @@ require("mini.indentscope").setup({
   },
 })
 
+require("mini.statuscolumn").setup()
+
 require("mini.pairs").setup({
   modes = { insert = true, command = false, terminal = false },
   skip_next = [=[[%w%%%'%[%"%.%`%$]]=],

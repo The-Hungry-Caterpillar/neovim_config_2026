@@ -31,6 +31,9 @@ map("n", "<leader>ud", function()
   vim.diagnostic.enable(not vim.diagnostic.is_enabled())
 end, { desc = "Toggle diagnostics" })
 
+-- Zen mode
+n("<leader>uz", "<cmd>ZenMode<CR>", "Toggle Zen mode")
+
 
 -- Toggle LSP semantic highlighting
 -- Disable semantic highlighting by default

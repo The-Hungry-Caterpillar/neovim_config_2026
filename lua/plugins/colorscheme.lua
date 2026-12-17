@@ -10,11 +10,9 @@ return {
     "Mofiqul/dracula.nvim",
     lazy   = false,
     priority = 1000,
-    config = function()
-      require("dracula").setup({
-        transparent_bg = true
-      })
-    end,
+    opts = {
+      transparent_bg = true
+    },
   },
 
   { -- Gruvbox
@@ -23,9 +21,6 @@ return {
     opts = {
       transparent_mode = true
     },
-    config = function(_, opts)
-      require("gruvbox").setup(opts)
-    end,
   },
 
   { -- Kanagawa
@@ -47,6 +42,15 @@ return {
     priority = 1000,
   },
 
+  { -- Solarized
+    "craftzdog/solarized-osaka.nvim",
+    lazy = false,
+    priority = 1000,
+    opts = {
+      transparent = true
+    }
+  },
+
   { -- Srcy
     "srcery-colors/srcery-vim",
     lazy = false,
@@ -60,9 +64,6 @@ return {
     opts          = {
       transparent = false,
     },
-    config        = function(_, opts)
-      require("tokyonight").setup(opts)
-    end,
   },
 
   { -- Vercel
@@ -70,9 +71,6 @@ return {
     lazy = false,
     priority = 1000,
     opts = {},
-    config = function(_, opts)
-      require("vercel").setup(opts)
-    end,
   },
 
   { -- Winter is coming
