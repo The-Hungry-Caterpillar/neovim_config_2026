@@ -1,5 +1,5 @@
 local m = require("core.keymaps.helpers")
-m.n("<leader>c", "<Nop>", "Coding")
+-- m.n("<leader>c", "<Nop>", "Coding")
 
 -- Session-wide pipe preference; starts with magrittr.
 local pipe = "%>%"

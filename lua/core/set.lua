@@ -15,14 +15,18 @@ vim.g.clipboard = {
 -- UI
 vim.opt.nu = true
 vim.opt.relativenumber = true
--- vim.opt.showtabline = 0 -- Never show
--- vim.opt.showtabline = 1 -- Only if multiple buffers
 vim.opt.showtabline = 2
-vim.opt.laststatus = 0
+-- vim.opt.laststatus = 0
 vim.opt.cursorline = true
 vim.opt.scrolloff = 999
-vim.opt.signcolumn = "yes"
-vim.opt.foldcolumn = "1"
+
+-- Folding
+vim.opt.foldmethod = "expr"
+vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+vim.opt.foldlevel = 99
+vim.opt.foldlevelstart = 99
+vim.opt.foldenable = true
+
 
 -- Last key pressed
 vim.opt.showcmd = false

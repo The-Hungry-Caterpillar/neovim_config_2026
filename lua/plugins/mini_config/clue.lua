@@ -1,5 +1,6 @@
 require("mini.clue").setup({
   triggers = {
+
     -- Leader
     { mode = "n", keys = "<Leader>" },
     { mode = "x", keys = "<Leader>" },
@@ -23,12 +24,16 @@ require("mini.clue").setup({
     require("mini.clue").gen_clues.windows(),
 
     -- Extra labels for prefixes (nice UX)
-    { mode = "n", keys = "<Leader>",  desc = "all"          },
-    { mode = "n", keys = "<Leader>c", desc = "colorscheme"  },
-    { mode = "n", keys = "<Leader>n", desc = "+notes"       },
-    { mode = "n", keys = "<Leader>s", desc = "+split"       },
-    { mode = "n", keys = "<Leader>x", desc = "+diagnostics" },
-    { mode = "n", keys = "<Leader>g", desc = "+git"         },
+    { mode = "n", keys = "<Leader>",  desc = "all"            },
+    { mode = "n", keys = "<leader>b", desc = "Buffers"        },
+    { mode = "n", keys = "<leader>c", desc = "Coding"         },
+    { mode = "n", keys = "<leader>g", desc = "Git"            },
+    { mode = "n", keys = "<leader>m", desc = "Mini"           },
+    { mode = "n", keys = "<leader>q", desc = "Quit"           },
+    { mode = "n", keys = "<leader>s", desc = "Split / window" },
+    { mode = "n", keys = "<leader>u", desc = "UI"             },
+    { mode = "n", keys = "<leader>x", desc = "Diagnostics"    },
+    { mode = "n", keys = "<leader>w", desc = "Write / save"   },
 
   },
 

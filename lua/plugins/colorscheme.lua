@@ -1,5 +1,14 @@
 return {
 
+  {
+    "followLemmi/cyberpunk-2077.nvim",
+    lazy = false,
+    priority = 1000,
+    opts = {
+      transparent = true
+    }
+  },
+
   { -- Darkvoid
     'aliqyan-21/darkvoid.nvim',
     lazy     = false,
@@ -62,7 +71,7 @@ return {
     lazy          = false,
     priority      = 1000,
     opts          = {
-      transparent = false,
+      transparent = true,
     },
   },
 

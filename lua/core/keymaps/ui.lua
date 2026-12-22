@@ -1,12 +1,5 @@
 local n = require("core.keymaps.helpers").n
 n("<leader>u", "<Nop>", "UI")
--- Plugin supplies :ThemeSwitch after VeryLazy.
-vim.api.nvim_create_autocmd("User", {
-  pattern = "VeryLazy",
-  callback = function()
-    n("<leader>uc", "<cmd>ThemeSwitch<CR>", "Choose colorscheme")
-  end,
-})
 
 vim.api.nvim_create_user_command("ToggleBackground", function()
   vim.o.background = vim.o.background == "dark" and "light" or "dark"
@@ -31,7 +24,10 @@ map("n", "<leader>ud", function()
   vim.diagnostic.enable(not vim.diagnostic.is_enabled())
 end, { desc = "Toggle diagnostics" })
 
--- Zen mode
+n("<leader>uc", function()
+  MiniExtra.pickers.colorschemes()
+end, "Choose colorscheme")
+
 n("<leader>uz", "<cmd>ZenMode<CR>", "Toggle Zen mode")
 
 

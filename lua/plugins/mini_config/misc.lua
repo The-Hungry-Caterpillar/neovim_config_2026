@@ -7,8 +7,6 @@ require("mini.indentscope").setup({
   },
 })
 
-require("mini.statuscolumn").setup()
-
 require("mini.pairs").setup({
   modes = { insert = true, command = false, terminal = false },
   skip_next = [=[[%w%%%'%[%"%.%`%$]]=],
@@ -27,6 +25,8 @@ require("mini.pick").setup()
 
 require("mini.align").setup()
 
--- require("mini.tabline").setup()
+require("mini.tabline").setup()
 
 require("mini.icons").setup()
+
+require("mini.extra").setup()
