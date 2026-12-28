@@ -1,3 +1,4 @@
+local miniclue = require("mini.clue")
 require("mini.clue").setup({
   triggers = {
 
@@ -5,23 +6,42 @@ require("mini.clue").setup({
     { mode = "n", keys = "<Leader>" },
     { mode = "x", keys = "<Leader>" },
 
-    -- Built-in “prefix” keys
+    -- Saving
     { mode = "n", keys = "w" },
-    { mode = "n", keys = "g" },
+
+    -- Built-in Neovim commands
+    { mode = { "n", "x" }, keys = "g" },
+    { mode = { "n", "x" }, keys = "z" },
+
+    -- Navigation
     { mode = "n", keys = "[" },
     { mode = "n", keys = "]" },
 
-    -- Optional: show after Ctrl-w (window commands)
+    -- Window management
     { mode = "n", keys = "<C-w>" },
+
+    -- Marks
+    { mode = { "n", "x" }, keys = "'" },
+    { mode = { "n", "x" }, keys = "`" },
+
+    -- Registers
+    { mode = { "n", "x" }, keys = '"' },
+    { mode = { "i", "c" }, keys = "<C-r>" },
+
+    -- Built-in completion
+    { mode = "i", keys = "<C-x>" },
+
   },
 
   clues = {
     -- Show “real” keymaps with desc from config
-    require("mini.clue").gen_clues.builtin_completion(),
-    require("mini.clue").gen_clues.g(),
-    require("mini.clue").gen_clues.marks(),
-    require("mini.clue").gen_clues.registers(),
-    require("mini.clue").gen_clues.windows(),
+    miniclue.gen_clues.builtin_completion(),
+    miniclue.gen_clues.g(),
+    miniclue.gen_clues.square_brackets(),
+    miniclue.gen_clues.marks(),
+    miniclue.gen_clues.registers(),
+    miniclue.gen_clues.windows(),
+    miniclue.gen_clues.z(),
 
     -- Extra labels for prefixes (nice UX)
     { mode = "n", keys = "<Leader>",  desc = "all"            },
