@@ -1,6 +1,6 @@
 return {
 
-  {
+  { -- Cyberpunk
     "followLemmi/cyberpunk-2077.nvim",
     lazy = false,
     priority = 1000,
@@ -36,6 +36,19 @@ return {
     "rebelot/kanagawa.nvim",
     lazy = false,
     priority = 1000,
+    opts = {
+      transparent = true
+    }
+  },
+
+  { -- Korean temple
+    'kyh0703/korean-temple.nvim',
+    version = '*',
+    lazy = false,
+    priority = 1000,
+    opts = {
+      transparent = true
+    },
   },
 
   { -- Moonfly
@@ -56,7 +69,7 @@ return {
     lazy = false,
     priority = 1000,
     opts = {
-      transparent = true
+      transparent = false
     }
   },
 
