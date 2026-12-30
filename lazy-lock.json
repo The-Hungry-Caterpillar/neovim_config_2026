@@ -1,5 +1,6 @@
 {
   "R.nvim": { "branch": "main", "commit": "84956c9bb761125c0384fbd4610315acac6cdf9c" },
+  "aerial.nvim": { "branch": "master", "commit": "ca2041d96baf18b5e7374a7ec4c1c292834aaade" },
   "barbar.nvim": { "branch": "master", "commit": "337ecfadb8bf005050990bf2f624dc4fc828dabd" },
   "cmp-buffer": { "branch": "main", "commit": "b74fab3656eea9de20a9b8116afa3cfc4ec09657" },
   "cmp-nvim-lsp": { "branch": "main", "commit": "cd4ee08a988deb47ac3726f418fb27fe1a95729d" },

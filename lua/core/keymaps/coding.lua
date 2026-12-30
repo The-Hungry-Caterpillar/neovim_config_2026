@@ -29,6 +29,9 @@ m.n("<leader>cr", function()
   })
 end, "Rename symbol")
 
+-- Toggle symbol outline
+m.n("<leader>cc", "<cmd>AerialToggle<CR>", "Toggle symbol outline")
+
 -- Code actions
 map("n", "<leader>ca", vim.lsp.buf.code_action,
   { desc = "Code actions" })
@@ -37,12 +40,6 @@ map("n", "<leader>ca", vim.lsp.buf.code_action,
 map("n", "<leader>cd", function()
   vim.lsp.buf.hover({ border = "rounded" })
 end, { desc = "Show documentation" })
-
--- Toggle comment
-map("n", "<leader>cc", "gcc", {
-  desc = "Toggle comment",
-  remap = true,
-})
 
 -- Copy absolute file path
 map("n", "<leader>cp", function()

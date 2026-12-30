@@ -68,3 +68,12 @@ n("<leader>uh", function()
     { title = "UI" }
   )
 end, "Toggle semantic highlighting")
+
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "aerial",
+  callback = function()
+    local win = vim.api.nvim_get_current_win()
+    vim.wo[win].cursorline = true
+    vim.wo[win].winhighlight = "CursorLine:Visual"
+  end,
+})

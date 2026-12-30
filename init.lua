@@ -7,6 +7,6 @@ require("core.keymaps")
 require("core.set")
 require("core.lazy")
 require("core.terminal")
-require("core.highlights_minimal")
+require("core.highlights")
 
 vim.cmd.colorscheme("vscode")
