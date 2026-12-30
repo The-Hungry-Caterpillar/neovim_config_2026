@@ -5,7 +5,7 @@ return {
     lazy = false,
     priority = 1000,
     opts = {
-      transparent = true
+      transparent = false
     }
   },
 
@@ -23,7 +23,7 @@ return {
     lazy   = false,
     priority = 1000,
     opts = {
-      transparent_bg = true
+      transparent_bg = false
     },
   },
 
@@ -31,7 +31,7 @@ return {
     "ellisonleao/gruvbox.nvim",
     priority = 1000,
     opts = {
-      transparent_mode = true
+      transparent_mode = false
     },
   },
 
@@ -40,7 +40,7 @@ return {
     lazy = false,
     priority = 1000,
     opts = {
-      transparent = true
+      transparent = false
     }
   },
 
