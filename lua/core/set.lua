@@ -13,8 +13,8 @@ vim.g.clipboard = {
 }
 
 -- UI
-vim.opt.nu = true
-vim.opt.relativenumber = true
+vim.opt.number = false
+vim.opt.relativenumber = false
 vim.opt.showtabline = 2
 -- vim.opt.laststatus = 0
 vim.opt.cursorline = true
@@ -27,9 +27,10 @@ vim.opt.foldlevel = 99
 vim.opt.foldlevelstart = 99
 vim.opt.foldenable = true
 
-
 -- Last key pressed
 vim.opt.showcmd = false
+vim.opt.timeout = true
+vim.opt.timeoutlen = 500
 
 -- Line wrapping
 vim.opt.wrap = true
@@ -107,5 +108,36 @@ vim.api.nvim_create_autocmd("FileType", {
       desc = "Close window",
 
     })
+  end,
+})
+
+-- Match gutter background to editor background
+vim.api.nvim_create_autocmd("ColorScheme", {
+  group = vim.api.nvim_create_augroup("GutterBackground", {
+    clear = true,
+  }),
+
+  callback = function()
+    local bg = vim.api.nvim_get_hl(0, {
+      name = "Normal",
+    }).bg
+
+    if not bg then return end
+
+    for _, group in ipairs({
+      "LineNr",
+      "LineNrAbove",
+      "LineNrBelow",
+      "CursorLineNr",
+      "SignColumn",
+      "FoldColumn",
+    }) do
+      local hl = vim.api.nvim_get_hl(0, { name = group })
+
+      hl.bg = bg
+      hl.link = nil
+
+      vim.api.nvim_set_hl(0, group, hl)
+    end
   end,
 })

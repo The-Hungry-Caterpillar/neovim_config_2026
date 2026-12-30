@@ -20,10 +20,6 @@ map.setup({
   },
 })
 
-vim.keymap.set("n", "<leader>mm", function()
-  MiniMap.toggle()
-end, { desc = "Toggle minimap" })
-
 -- vim.api.nvim_create_autocmd("VimEnter", {
 --   callback = function()
 --     MiniMap.open()

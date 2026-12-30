@@ -14,7 +14,7 @@ return {
     lazy     = false,
     priority = 1000,
     opts = {
-      transparent = true
+      transparent = false
     }
   },
 
@@ -44,16 +44,6 @@ return {
     }
   },
 
-  { -- Korean temple
-    'kyh0703/korean-temple.nvim',
-    version = '*',
-    lazy = false,
-    priority = 1000,
-    opts = {
-      transparent = true
-    },
-  },
-
   { -- Moonfly
     "bluz71/vim-moonfly-colors",
     name = "moonfly",
@@ -63,6 +53,12 @@ return {
 
   { -- Oldworld
     "dgox16/oldworld.nvim",
+    lazy = false,
+    priority = 1000,
+  },
+
+  { -- Silentium
+    "silentium-theme/silentium.nvim",
     lazy = false,
     priority = 1000,
   },
@@ -87,7 +83,7 @@ return {
     lazy          = false,
     priority      = 1000,
     opts          = {
-      transparent = true,
+      transparent = false,
     },
   },
 
@@ -98,8 +94,8 @@ return {
     opts = {},
   },
 
-  { -- Winter is coming
-    "bytebeast/winteriscoming.nvim",
+  { -- VS code
+    "Mofiqul/vscode.nvim",
     lazy = false,
     priority = 1000,
     opts = {},

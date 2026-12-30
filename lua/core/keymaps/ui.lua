@@ -12,6 +12,24 @@ map("n", "<leader>ul", function()
   vim.wo.cursorline = not vim.wo.cursorline
 end, { desc = "Toggle cursorline" })
 
+n("<leader>un", function()
+  local enabled = not vim.wo.number
+
+  vim.wo.number = enabled
+  vim.wo.relativenumber = enabled
+
+  vim.notify(
+    "Line numbers: " .. (enabled and "ON" or "OFF"),
+    vim.log.levels.INFO,
+    { title = "UI" }
+  )
+end, "Toggle line numbers")
+
+-- Toggle minimap
+n("<leader>um", function()
+  MiniMap.toggle()
+end, "Toggle minimap")
+
 map("n", "<leader>us", function()
   vim.wo.spell = not vim.wo.spell
 end, { desc = "Toggle spell checking" })

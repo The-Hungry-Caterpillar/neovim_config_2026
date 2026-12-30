@@ -8,6 +8,10 @@ local function with_style(group, opts)
 end
 
 local function apply()
+  ---------------------------------------------------------------------------
+  -- R syntax highlighting
+  ---------------------------------------------------------------------------
+
   vim.api.nvim_set_hl(
     0,
     "@operator.r",
@@ -31,13 +35,48 @@ local function apply()
     "@comment.r",
     with_style("Comment", { italic = true })
   )
+
+  ---------------------------------------------------------------------------
+  -- UI highlighting
+  ---------------------------------------------------------------------------
+
+  -- Use the current theme's selection background
+  local visual = vim.api.nvim_get_hl(0, {
+    name = "Visual",
+  })
+
+  if visual.bg then
+
+    -- File explorer selection
+    vim.api.nvim_set_hl(
+      0,
+      "MiniFilesCursorLine",
+      with_style("MiniFilesCursorLine", {
+        bg = visual.bg,
+        bold = true,
+      })
+    )
+
+    -- Highlight the selected mini.pick item
+    vim.api.nvim_set_hl(
+      0,
+      "MiniPickMatchCurrent",
+      with_style("MiniPickMatchCurrent", {
+        bg = visual.bg,
+        bold = true,
+      })
+    )
+  end
 end
 
 -- Initial startup
 apply()
 
--- Reapply after a colorscheme has completely finished changing
+-- Reapply after changing colorschemes
 vim.api.nvim_create_autocmd("ColorScheme", {
+  group = vim.api.nvim_create_augroup("CustomHighlights", {
+    clear = true,
+  }),
   callback = function()
     vim.schedule(apply)
   end,
